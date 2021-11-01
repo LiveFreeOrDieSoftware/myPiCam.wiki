@@ -1,8 +1,10 @@
 ## Raspicam | Netcat
 _Found to generally have a low latency_
+
 `raspivid -b 4000000 -t 0 -o - | nc -l -p 5000`
 
 Client Using ffplay:
+
 `$ ffplay tcp://x.x.x.x:500`
 
 
