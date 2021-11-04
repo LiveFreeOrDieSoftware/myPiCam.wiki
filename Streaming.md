@@ -29,6 +29,8 @@ Capturing a stream in a series of files with minimal loss:
 
 `ffmpeg -i rtmp://source.com/live/stream -c copy -flags +global_header -f segment -segment_time 60 -segment_format_options movflags=+faststart -reset_timestamps 1 test%d.mp4`
 
+`ffmpeg -i http://10.0.0.12:8000/stream.mjpg -c copy -flags +global_header -f segment -segment_time 60 -segment_format_options movflags=+faststart -reset_timestamps 1 test_ffmpeg%d.mp4`
+
 
 ## Python Picamera Library
 [This recipe](https://picamera.readthedocs.io/en/latest/recipes2.html#web-streaming) from Picamera read-the-docs dot io
