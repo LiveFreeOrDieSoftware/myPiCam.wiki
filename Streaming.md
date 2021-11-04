@@ -16,6 +16,15 @@ Client Using ffplay (warning, ffplay introduces latency):
 From VLC on the client side: Media > Network (or Ctrl-n)
 `rtsp://raspberrypi:8080/`
 
+## FFMPEG notes
+[From....](https://superuser.com/questions/999400/how-to-use-ffmpeg-to-extract-live-stream-into-a-sequence-of-mp4)
+Capturing a stream
+`ffmpeg -i rtmp://source.com/live/stream -r 5 -t 60 c:\test.mp4`
+
+Capturing a stream in a series of files with minimal loss:
+`ffmpeg -i rtmp://source.com/live/stream -c copy -flags +global_header -f segment -segment_time 60 -segment_format_options movflags=+faststart -reset_timestamps 1 test%d.mp4`
+
+
 ## Python Picamera Library
 [This recipe](https://picamera.readthedocs.io/en/latest/recipes2.html#web-streaming) from Picamera read-the-docs dot io
 produces a low latency, high bandwidth mjpg stream with some simple html. (~2,120,000 B/sec).
