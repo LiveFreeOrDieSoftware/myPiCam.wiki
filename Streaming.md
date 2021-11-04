@@ -11,14 +11,18 @@ Client Using ffplay (warning, ffplay introduces latency):
 
 ## Streaming with VLC
 **_Introduces significant latency_**
+
 `raspivid -o - -t 0 -w 800 -h 600 -fps 12  | cvlc -vvv stream:///dev/stdin --sout '#rtp{sdp=rtsp://:8080/}' :demux=h264`
 
 From VLC on the client side: Media > Network (or Ctrl-n)
+
 `rtsp://raspberrypi:8080/`
 
 ## FFMPEG notes
 [From....](https://superuser.com/questions/999400/how-to-use-ffmpeg-to-extract-live-stream-into-a-sequence-of-mp4)
+
 Capturing a stream
+
 `ffmpeg -i rtmp://source.com/live/stream -r 5 -t 60 c:\test.mp4`
 
 Capturing a stream in a series of files with minimal loss:
