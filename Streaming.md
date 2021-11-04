@@ -19,7 +19,9 @@ From VLC on the client side: Media > Network (or Ctrl-n)
 ## Python Picamera Library
 [This recipe](https://picamera.readthedocs.io/en/latest/recipes2.html#web-streaming) from Picamera read-the-docs dot io
 produces a low latency, high bandwidth mjpg stream with some simple html. (~2,120,000 B/sec).
+
 This would not be ideal for a preview, where higher-def was recorded, but if the purpose is to live-stream, this could work.
-Viewing in the browser is easy, clear and low-latency. It does freeze occasionally and a refresh resets it.
+
+Viewing in the browser is easy, clear and low-latency. It does freeze occasionally and a browser refresh resets it.
 You can also view it with VLC with `$ vlc http://ip_address:8000/stream.mjpg`, and it should work with anything that can decode that.
 
