@@ -31,6 +31,7 @@ Capturing a stream in a series of files with minimal loss:
 
 `ffmpeg -i http://10.0.0.12:8000/stream.mjpg -c copy -flags +global_header -f segment -segment_time 60 -segment_format_options movflags=+faststart -reset_timestamps 1 test_ffmpeg%d.mp4`
 
+`ffmpeg -i http://192.168.100.164:8000/stream.mjpg -i http://10.0.0.12:8000/stream.mjpg -i http://10.0.0.11:8000/stream.mjpg -i http://10.0.0.32:8000/stream.mjpg -filter_complex "nullsrc=size=640x480 [base]; [0:v] setpts=PTS-STARTPTS, scale=320x240 [upperleft]; [1:v] setpts=PTS-STARTPTS, scale=320x240 [upperright]; [2:v] setpts=PTS-STARTPTS, scale=320x240 [lowerleft]; [3:v] setpts=PTS-STARTPTS, scale=320x240 [lowerright]; [base][upperleft] overlay=shortest=1 [tmp1]; [tmp1][upperright] overlay=shortest=1:x=320 [tmp2]; [tmp2][lowerleft] overlay=shortest=1:y=240 [tmp3]; [tmp3][lowerright] overlay=shortest=1:x=320:y=240"  -c:v libx264 output3.mkv`
 
 ## Python Picamera Library
 [This recipe](https://picamera.readthedocs.io/en/latest/recipes2.html#web-streaming) from Picamera read-the-docs dot io
